@@ -55,6 +55,7 @@ export const Navigation: React.FC<NavigationProps> = ({
   const plannerGlobalItems: NavigationItem[] = [
     { path: '/dashboard', label: 'Planner Dashboard', icon: '🏠' },
     { path: '/portfolio', label: 'Portfolio', icon: '📁' },
+    { path: '/billing', label: 'Billing', icon: '💳' },
   ];
   const plannerWeddingItems: NavigationItem[] = hasActivePlannerWedding
     ? [
