@@ -4,6 +4,7 @@ import './index.css';
 
 import { Navigation } from './components/Navigation/Navigation';
 import { WeddingProvider } from './contexts/WeddingContext';
+import { PlannerEntitlementProvider } from './contexts/PlannerEntitlementContext';
 import { useAuth } from './hooks/useAuth';
 import { useWedding } from './contexts/useWedding';
 import { ToastProvider } from './contexts/ToastContext';
@@ -25,6 +26,7 @@ const MoodBoard = React.lazy(() => import('./pages/MoodBoard').then(m => ({ defa
 const MessagesPage = React.lazy(() => import('./pages/Messages').then(m => ({ default: m.MessagesPage })));
 const Clients = React.lazy(() => import('./pages/Clients').then(m => ({ default: m.Clients })));
 const ClientProfile = React.lazy(() => import('./pages/ClientProfile').then(m => ({ default: m.ClientProfile })));
+const PlannerBillingPage = React.lazy(() => import('./pages/PlannerBillingPage').then(m => ({ default: m.PlannerBillingPage })));
 
 /* ---------------- LAYOUTS ---------------- */
 
@@ -142,7 +144,7 @@ function CoupleRoute() {
 /* ---------------- APP CONTENT ---------------- */
 
 function AppContent() {
-  const { isAuthenticated, loading: authLoading, userRole, logout, error: authError } = useAuth();
+  const { isAuthenticated, user, loading: authLoading, userRole, logout, error: authError } = useAuth();
   const { activeWeddingId, loading: weddingLoading } = useWedding();
   const navigate = useNavigate();
   const [signOutError, setSignOutError] = React.useState<string | null>(null);
@@ -198,6 +200,7 @@ function AppContent() {
   }
 
   return (
+    <PlannerEntitlementProvider userId={user?.id ?? null}>
     <Routes>
       {/* Public */}
       <Route path="/" element={<LandingPage />} />
@@ -225,6 +228,7 @@ function AppContent() {
               <Route element={<GlobalPlannerLayout />}>
                 <Route path="/portfolio" element={<MultiWeddingDashboard />} />
                 <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/billing" element={<PlannerBillingPage />} />
               </Route>
 
               <Route path="/dashboard/:weddingId/*" element={<PlannerRoute />}>
@@ -263,6 +267,7 @@ function AppContent() {
         </>
       )}
     </Routes>
+    </PlannerEntitlementProvider>
   );
 }
 
